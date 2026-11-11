@@ -56,6 +56,10 @@ Project structure, module documentation, public contracts, important constraints
 
 Make key invariants executable wherever practical: express them in types and contracts when possible, validate runtime rules at authoritative boundaries, and verify architectural rules with automated tests, static analysis, and architecture checks. According to risk, test critical ordering, invariants, valid and invalid transitions, recovery paths, and contention. When a constraint is violated, reject the invalid operation at the responsible boundary or fail the relevant build or CI check with actionable feedback. Provide fast feedback first, then use more costly integration, real-model, and end-to-end checks according to change risk, impact, and release stage. Keep these checks and rules current as the system evolves.
 
+**11. Design Fitness & Reassessment — Continuously reassess project design**
+
+Compliance with architecture rules alone does not establish that a project design fits actual needs. Continuously reassess the domain model, capability boundaries, responsibility and state ownership, collaboration, and consistency requirements against business scenarios and system evolution. When similar boundary checks, state synchronization, or cross-module fixes recur, investigate their causes, decide whether to adjust the model, boundaries, or contracts, and validate any adjustment against representative scenarios. Recurring fixes can also reflect inherent business complexity, external constraints, or changing requirements; their frequency alone does not prove a design is wrong. Weigh the expected benefits, migration cost, and risk of changes, while retaining necessary boundary handling.
+
 ### 3. Architecture Decision Criteria
 
 Every important architecture decision should have clear answers to these questions:
@@ -66,6 +70,8 @@ Every important architecture decision should have clear answers to these questio
 - **Dependencies and complexity:** Are dependencies necessary and their directions stable? What real problem does a new abstraction or infrastructure component solve?
 - **Change and sharing:** Which modules will a change affect? Which effects can be avoided, and which shared invariants must remain consistent?
 - **Verification and feedback:** Can invalid operations be rejected at the appropriate boundary, and can critical behavior be verified through composable tests suited to the risk?
+- **Design fitness:** Do recurring boundary or state fixes expose a problem in the model, responsibilities, ownership, or collaboration? Are the expected benefits of a design change worth its migration cost and risk?
+
 If these questions do not have clear answers, the design needs further clarification.
 
 ### 4. Overall Design Goal
@@ -78,7 +84,8 @@ Its purpose is to:
 - Protect cross-module consistency through an explicit source of authority.
 - Let independent responsibilities evolve locally and be verified independently.
 - Make system structure, behavior, and constraints discoverable to people and AI.
-- Keep tests and feedback continuously checking that the architecture still holds.
+- Continuously verify critical behavior and constraints through tests and feedback.
+- Reassess whether the project design fits actual scenarios and feedback from change.
 
 ### 5. Core Declaration
 
