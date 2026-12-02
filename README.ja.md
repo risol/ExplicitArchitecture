@@ -1,6 +1,6 @@
 # Explicit Architecture：理解しやすく、進化し続け、検証できるソフトウェアアーキテクチャ
 
-**バージョン：V1.3**
+**バージョン：V1.4**
 
 **言語 / Languages / 语言:** [English](README.md) · [简体中文](README.zh-CN.md)
 

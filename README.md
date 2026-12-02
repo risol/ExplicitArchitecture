@@ -1,6 +1,6 @@
 # Explicit Architecture: Software Architecture for Understandable, Evolvable, Verifiable Systems
 
-**Version: V1.3**
+**Version: V1.4**
 
 **Languages / 语言 / 言語:** [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
 
